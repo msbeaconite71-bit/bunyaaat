@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Bunyaat Brand Colors */
+  --color-primary: #8B4513;        /* Warm Brown */
+  --color-secondary: #D2B48C;      /* Tan/Beige */
+  --color-accent: #CD853F;         /* Peru/Sandy Brown */
+  --color-neutral-light: #F5F5DC;  /* Beige */
+  --color-neutral-dark: #8B7355;   /* Dark Khaki */
+  --color-background: #FFF8DC;     /* Cornsilk */
+  --color-text-primary: #4A4A4A;   /* Dark Gray */
+  --color-text-secondary: #6B6B6B; /* Medium Gray */
+
+  /* Original Bunyaat Colors */
+  --color-ivory: #FDFDF7;
+  --color-bone: #EAE6D9;
+  --color-soft-taupe: #C2B7A2;
+  --color-warm-beige: #D4C9B4;
+  --color-deep-forest-green: #2F4F4F;
+  --color-muted-burgundy: #800020;
+  --color-antique-gold: #B8860B;
+
+  /* Typography */
+  --font-serif-hero: var(--font-playfair);
+  --font-sans-subheading: var(--font-montserrat);
+  --font-sans-body: var(--font-inter);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif-hero);
+    color: var(--color-primary);
+  }
+
+  .font-serif {
+    font-family: var(--font-serif-hero);
+  }
+
+  .font-sans-subheading {
+    font-family: var(--font-sans-subheading);
+  }
+
+  /* Bunyaat Theme Classes */
+  .bg-bunyaat-primary { background-color: var(--color-primary); }
+  .bg-bunyaat-secondary { background-color: var(--color-secondary); }
+  .bg-bunyaat-accent { background-color: var(--color-accent); }
+  .bg-bunyaat-light { background-color: var(--color-neutral-light); }
+  .bg-bunyaat-background { background-color: var(--color-background); }
+
+  .text-bunyaat-primary { color: var(--color-primary); }
+  .text-bunyaat-secondary { color: var(--color-secondary); }
+  .text-bunyaat-accent { color: var(--color-accent); }
+  .text-bunyaat-dark { color: var(--color-neutral-dark); }
+
+  .border-bunyaat-primary { border-color: var(--color-primary); }
+  .border-bunyaat-secondary { border-color: var(--color-secondary); }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-bunyaat-primary text-white px-6 py-3 rounded-md font-medium hover:bg-bunyaat-accent transition-colors;
+  }
+
+  .btn-secondary {
+    @apply border border-bunyaat-secondary text-bunyaat-primary px-6 py-3 rounded-md font-medium hover:bg-bunyaat-light transition-colors;
+  }
+
+  .btn-outline {
+    @apply border border-bunyaat-primary text-bunyaat-primary px-6 py-3 rounded-md font-medium hover:bg-bunyaat-primary hover:text-white transition-colors;
+  }
+
+  /* Bunyaat Card Styles */
+  .bunyaat-card {
+    @apply bg-white rounded-2xl shadow-sm border border-bunyaat-secondary border-opacity-20 hover:shadow-lg transition-all duration-300;
+  }
+
+  .bunyaat-input {
+    @apply border border-bunyaat-secondary/30 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-bunyaat-primary focus:border-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
